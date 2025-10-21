@@ -1,35 +1,74 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, UsePipes, ValidationPipe, ParseUUIDPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Param,
+  Body,
+  ParseUUIDPipe,
+} from '@nestjs/common';
 import { StudentsService } from './students.service';
 import { CreateStudentDto } from './dto/create-students.dto';
 import { UpdateStudentDto } from './dto/update-students.dto';
 
 @Controller('students')
 export class StudentsController {
+  constructor(private studentsService: StudentsService) {}
 
-    constructor(private studentsService: StudentsService) {}
+  @Get()
+  async findAll() {
+    const students = await this.studentsService.getStudents();
+    return {
+      status: 'success',
+      message: 'Estudiantes obtenidos correctamente',
+      data: students,
+    };
+  }
 
-    @Get()
-    findAll() {
-        return this.studentsService.getStudents();
-    }
+  @Get(':id')
+  async findOne(@Param('id', new ParseUUIDPipe()) id: string) {
+    const student = await this.studentsService.getStudentById(id);
+    return {
+      status: 'success',
+      message: 'Estudiante obtenido correctamente',
+      data: student,
+    };
+  }
 
-    @Get(':id')
-    findOne(@Param('id', new ParseUUIDPipe()) id: string) {
-        return this.studentsService.getStudentById(id);
-    }
+  @Post()
+  async create(@Body() studentData: CreateStudentDto) {
+    const createdStudent =
+      await this.studentsService.createStudent(studentData);
+    return {
+      status: 'success',
+      message: 'Estudiante creado correctamente',
+      data: createdStudent,
+    };
+  }
 
-    @Post()
-    create(@Body() studentData: CreateStudentDto) {
-        return this.studentsService.createStudent(studentData);
-    }
+  @Put(':id')
+  async update(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() studentData: UpdateStudentDto,
+  ) {
+    const updatedStudent = await this.studentsService.updateStudent(
+      id,
+      studentData,
+    );
+    return {
+      status: 'success',
+      message: 'Estudiante actualizado correctamente',
+      data: updatedStudent,
+    };
+  }
 
-    @Put(':id')
-    update(@Param('id', new ParseUUIDPipe()) id: string, @Body() studentData: UpdateStudentDto) {
-        return this.studentsService.updateStudent(id, studentData);
-    }
-
-    @Delete(':id')
-    delete(@Param('id', new ParseUUIDPipe()) id: string) {
-        return this.studentsService.softDeleteStudent(id);
-    }
+  @Delete(':id')
+  async delete(@Param('id', new ParseUUIDPipe()) id: string) {
+    await this.studentsService.softDeleteStudent(id);
+    return {
+      status: 'success',
+      message: 'Estudiante eliminado correctamente',
+    };
+  }
 }
