@@ -1,5 +1,8 @@
 generator client {
   provider = "prisma-client-js"
+  # Ensure Prisma downloads a query engine compatible with linux/arm64 (Raspberry Pi)
+  # Add additional targets if you need other platforms (e.g. linux-musl).
+  binaryTargets = ["native", "linux-arm64-openssl-3.0.x"]
 }
 
 datasource db {
