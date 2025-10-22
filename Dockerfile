@@ -20,20 +20,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Install a known pnpm version globally to avoid corepack/version mismatches
 RUN npm install -g pnpm@9
 
-# Only lockfile and manifest first for better layer caching
-COPY package.json pnpm-lock.yaml ./
+# Note: we intentionally do NOT run `pnpm install` here. We'll run it in the
+# builder stage (which is based on this image) so node_modules are generated
+# for the target architecture instead of being copied from a potentially
+# different-arch layer.
 
-# Install all dependencies (dev included) for building
-RUN pnpm install --frozen-lockfile
 
-
-FROM node:20-bookworm-slim AS builder
+FROM deps AS builder
 WORKDIR /app
 
-RUN npm install -g pnpm@9
-
-COPY --from=deps /app/node_modules ./node_modules
+# Copy package manifests and install dependencies for the target platform
 COPY package.json pnpm-lock.yaml nest-cli.json tsconfig*.json ./
+RUN pnpm install --frozen-lockfile
+
+# Now copy source and prisma schema so prisma generate runs with the
+# freshly-installed @prisma/client and platform-correct engines.
 COPY prisma ./prisma
 COPY src ./src
 COPY public ./public
