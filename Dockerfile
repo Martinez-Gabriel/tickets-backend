@@ -26,7 +26,7 @@ COPY package.json pnpm-lock.yaml nest-cli.json tsconfig*.json ./
 COPY prisma ./prisma
 COPY src ./src
 COPY public ./public
-COPY assets ./assets
+COPY src/assets ./assets
 
 # Generate Prisma Client for build-time type safety (safe without DB)
 RUN pnpm prisma generate
@@ -56,7 +56,7 @@ COPY prisma ./prisma
 
 # Static/public assets and any runtime assets used by the app
 COPY public ./public
-COPY assets ./assets
+COPY src/assets ./assets
 
 # Compiled application
 COPY --from=builder /app/dist ./dist
