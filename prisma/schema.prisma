@@ -10,7 +10,7 @@ datasource db {
 model Student {
   id       String  @id @default(uuid()) @db.Uuid
   name     String
-  lastName String
+  lastName String?
   imgUrl   String?
 
   createdAt DateTime  @default(now())

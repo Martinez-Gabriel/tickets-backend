@@ -7,8 +7,6 @@ export class CreateStudentDto {
   name: string;
 
   @IsString()
-  @MinLength(3)
-  @IsNotEmpty()
   lastName: string;
 
   @IsString()
