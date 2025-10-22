@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 	&& rm -rf /var/lib/apt/lists/*
 
 # Install a known pnpm version globally to avoid corepack/version mismatches
-RUN npm install -g pnpm@8.15.6
+RUN npm install -g pnpm@9
 
 # Only lockfile and manifest first for better layer caching
 COPY package.json pnpm-lock.yaml ./
@@ -30,7 +30,7 @@ RUN pnpm install --frozen-lockfile
 FROM node:20-bookworm-slim AS builder
 WORKDIR /app
 
-RUN npm install -g pnpm@8.15.6
+RUN npm install -g pnpm@9
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json pnpm-lock.yaml nest-cli.json tsconfig*.json ./
