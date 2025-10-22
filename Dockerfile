@@ -6,6 +6,17 @@
 FROM node:20-bookworm-slim AS deps
 WORKDIR /app
 
+# Install system deps required to build native modules (sharp/libvips etc.)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+		python3 \
+		build-essential \
+		make \
+		g++ \
+		pkg-config \
+		libvips-dev \
+		ca-certificates \
+	&& rm -rf /var/lib/apt/lists/*
+
 # Enable pnpm via corepack
 RUN corepack enable && corepack prepare pnpm@8.15.6 --activate
 
@@ -13,7 +24,8 @@ RUN corepack enable && corepack prepare pnpm@8.15.6 --activate
 COPY package.json pnpm-lock.yaml ./
 
 # Install all dependencies (dev included) for building
-RUN pnpm install --frozen-lockfile
+# Run with increased network timeout and capture verbose output to help debugging CI failures
+RUN pnpm install --frozen-lockfile --network-timeout 600000 --reporter ndjson > /tmp/pnpm-install.log || (cat /tmp/pnpm-install.log && false)
 
 
 FROM node:20-bookworm-slim AS builder
@@ -39,19 +51,20 @@ FROM node:20-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Minimal fonts for SVG/text rendering used by sharp
+
+# Runtime packages required by sharp and fonts for SVG/text rendering
 RUN apt-get update && apt-get install -y --no-install-recommends \
-		fontconfig fonts-dejavu fonts-liberation ca-certificates \
+		libvips-dev \
+		fontconfig \
+		fonts-dejavu \
+		fonts-liberation \
+		ca-certificates \
 	&& rm -rf /var/lib/apt/lists/*
 
-RUN corepack enable && corepack prepare pnpm@8.15.6 --activate
+# Copy produced node_modules (including generated Prisma client) from builder
+COPY --from=builder /app/node_modules ./node_modules
 
-COPY package.json pnpm-lock.yaml ./
-
-# Install only production dependencies
-RUN pnpm install --frozen-lockfile --prod
-
-# Prisma schema (used by @prisma/client postinstall and tooling)
+# Prisma schema (used by @prisma/client at runtime)
 COPY prisma ./prisma
 
 # Static/public assets and any runtime assets used by the app
