@@ -17,21 +17,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 		ca-certificates \
 	&& rm -rf /var/lib/apt/lists/*
 
-# Enable pnpm via corepack
-RUN corepack enable && corepack prepare pnpm@8.15.6 --activate
+# Install a known pnpm version globally to avoid corepack/version mismatches
+RUN npm install -g pnpm@8.15.6
 
 # Only lockfile and manifest first for better layer caching
 COPY package.json pnpm-lock.yaml ./
 
 # Install all dependencies (dev included) for building
-# Run with increased network timeout and capture verbose output to help debugging CI failures
-RUN pnpm install --frozen-lockfile --network-timeout 600000 --reporter ndjson > /tmp/pnpm-install.log || (cat /tmp/pnpm-install.log && false)
+RUN pnpm install --frozen-lockfile
 
 
 FROM node:20-bookworm-slim AS builder
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@8.15.6 --activate
+RUN npm install -g pnpm@8.15.6
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json pnpm-lock.yaml nest-cli.json tsconfig*.json ./
