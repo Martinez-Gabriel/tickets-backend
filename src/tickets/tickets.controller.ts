@@ -67,7 +67,7 @@ export class TicketsController {
   ) {
     const backendUrl =
       process.env.BACKEND_URL || 'https://cajudanzas.duckdns.org';
-    const confirmPageUrl = `${backendUrl}/api/tickets/confirm-payment-page.html?tx=${_transactionId}`;
+    const confirmPageUrl = `${backendUrl}/confirm-payment-page.html?tx=${_transactionId}`;
 
     return res.redirect(confirmPageUrl);
   }
