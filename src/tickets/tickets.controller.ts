@@ -66,14 +66,9 @@ export class TicketsController {
     @Param('transactionId', new ParseUUIDPipe()) _transactionId: string,
     @Res() res: Response,
   ) {
-    const filePath = join(process.cwd(), 'public', 'confirm-payment-page.html');
-    return res.sendFile(filePath, (err) => {
-      if (err) {
-        console.error('sendFile confirm-payment-page error:', err);
-        const backendUrl = process.env.BACKEND_URL || '/';
-        return res.redirect(backendUrl);
-      }
-    });
+    // Redirige a la página estática incluyendo el transactionId en query string
+    const target = `/confirm-payment-page.html?tx=${encodeURIComponent(_transactionId)}`;
+    return res.redirect(302, target);
   }
 
   @Get('transactions/:transactionId/confirm-and-send')
