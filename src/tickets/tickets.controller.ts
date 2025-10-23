@@ -65,9 +65,11 @@ export class TicketsController {
     @Param('transactionId', new ParseUUIDPipe()) _transactionId: string,
     @Res() res: Response,
   ) {
-    return res.redirect(
-      `/tickets/confirm-payment-page.html?tx=${_transactionId}`,
-    );
+    const backendUrl =
+      process.env.BACKEND_URL || 'https://cajudanzas.duckdns.org';
+    const confirmPageUrl = `${backendUrl}/api/tickets/confirm-payment-page.html?tx=${_transactionId}`;
+
+    return res.redirect(confirmPageUrl);
   }
 
   @Get('transactions/:transactionId/confirm-and-send')
@@ -80,6 +82,4 @@ export class TicketsController {
       await this.ticketsService.sendEntradasByTransactionId(transactionId);
     return { updated: updated.length ?? 0, ...sent };
   }
-
-  //endpoint para la otra app.
 }
