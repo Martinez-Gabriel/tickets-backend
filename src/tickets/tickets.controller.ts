@@ -8,6 +8,7 @@ import {
   Post,
   Res,
 } from '@nestjs/common';
+import { join } from 'path';
 import { TicketsService } from './tickets.service';
 import { CreateTicketDto } from './dto/create-ticket.dto';
 import type { Response } from 'express';
@@ -65,11 +66,14 @@ export class TicketsController {
     @Param('transactionId', new ParseUUIDPipe()) _transactionId: string,
     @Res() res: Response,
   ) {
-    const backendUrl =
-      process.env.BACKEND_URL || 'https://cajudanzas.duckdns.org';
-    const confirmPageUrl = `${backendUrl}/confirm-payment-page.html?tx=${_transactionId}`;
-
-    return res.redirect(confirmPageUrl);
+    const filePath = join(process.cwd(), 'public', 'confirm-payment-page.html');
+    return res.sendFile(filePath, (err) => {
+      if (err) {
+        console.error('sendFile confirm-payment-page error:', err);
+        const backendUrl = process.env.BACKEND_URL || '/';
+        return res.redirect(backendUrl);
+      }
+    });
   }
 
   @Get('transactions/:transactionId/confirm-and-send')
