@@ -125,8 +125,9 @@ export class MailingService {
     const from =
       process.env.FROM_EMAIL || process.env.SMTP_USER || 'no-reply@example.com';
     const to = process.env.ADMIN_EMAIL || 'admin@entradas.com';
-    const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
-    const confirmPaymentUrl = `${backendUrl}/tickets/transactions/${transactionId}`;
+    const backendUrl =
+      process.env.BACKEND_URL?.replace(/\/$/, '') || 'http://localhost:3000';
+    const confirmPaymentUrl = `${backendUrl}/api/tickets/transactions/${transactionId}`;
 
     const buyerFirst = tickets[0]?.buyerName ?? tickets[0]?.firstName ?? '';
     const buyerLast = tickets[0]?.buyerLastName ?? tickets[0]?.lastName ?? '';
