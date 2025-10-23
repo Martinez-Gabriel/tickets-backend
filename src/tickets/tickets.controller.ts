@@ -76,10 +76,24 @@ export class TicketsController {
   async confirmAndSend(
     @Param('transactionId', new ParseUUIDPipe()) transactionId: string,
   ) {
-    const updated =
-      await this.ticketsService.updateByTransactionId(transactionId);
-    const sent =
-      await this.ticketsService.sendEntradasByTransactionId(transactionId);
-    return { updated: updated.length ?? 0, ...sent };
+    try {
+      const updated =
+        await this.ticketsService.updateByTransactionId(transactionId);
+      const sent =
+        await this.ticketsService.sendEntradasByTransactionId(transactionId);
+      return {
+        status: 'success',
+        message: 'Entradas generadas y enviadas correctamente',
+        updated: Array.isArray(updated) ? updated.length : (updated ?? 0),
+        ...sent,
+      };
+    } catch (error: any) {
+      console.error('confirmAndSend error:', error);
+      return {
+        status: 'error',
+        message: 'Ocurrió un error al procesar la transacción.',
+        detail: error?.message ?? String(error),
+      };
+    }
   }
 }
