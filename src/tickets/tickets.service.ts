@@ -134,13 +134,15 @@ export class TicketsService {
     }
 
     const updated = await this.prisma.ticket.update({
-      where: { codeQr }, // codeQr es único
+      where: { codeQr },
       data: { isInside: !current.isInside },
       select: {
         codeQr: true,
         firstName: true,
         lastName: true,
         isInside: true,
+        buyerName: true,
+        buyerLastName: true,
         student: { select: { name: true, lastName: true } },
       },
     });
