@@ -124,6 +124,8 @@ export class TicketsService {
         firstName: true,
         lastName: true,
         isInside: true,
+        buyerName: true,
+        buyerLastName: true,
         student: { select: { name: true, lastName: true } },
       },
     });
