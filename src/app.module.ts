@@ -5,6 +5,7 @@ import { QrModule } from './qr/qr.module';
 import { MailingModule } from './mailing/mailing.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'node:path';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { join } from 'node:path';
     TicketsModule,
     QrModule,
     MailingModule,
+    HealthModule,
   ],
 })
 export class AppModule {}
