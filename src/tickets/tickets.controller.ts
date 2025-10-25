@@ -68,6 +68,9 @@ export class TicketsController {
   ) {
     // Servir HTML inline con el tx embebido para evitar problemas de redirect a la SPA
     const tx = encodeURIComponent(_transactionId);
+
+    const backendBase = process.env.BACKEND_URL?.replace(/\/$/, '') || '';
+
     const html = `<!doctype html>
 <html>
 <head>
@@ -91,7 +94,8 @@ export class TicketsController {
   <script>
     (function(){
       const tx = "${tx}";
-      const apiUrl = 'tickets/transactions/' + tx + '/confirm-and-send';
+      const base = ${backendBase ? JSON.stringify(backendBase) : 'window.location.origin'};
+      const apiUrl = base + '/tickets/transactions/' + tx + '/confirm-and-send';
       fetch(apiUrl, { method: 'GET', headers: { 'Accept': 'application/json' } })
         .then(async res => {
           const contentType = res.headers.get('content-type') || '';
