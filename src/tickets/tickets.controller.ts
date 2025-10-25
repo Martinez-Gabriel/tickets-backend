@@ -91,7 +91,7 @@ export class TicketsController {
   <script>
     (function(){
       const tx = "${tx}";
-      const apiUrl = '/api/tickets/transactions/' + tx + '/confirm-and-send';
+      const apiUrl = 'tickets/transactions/' + tx + '/confirm-and-send';
       fetch(apiUrl, { method: 'GET', headers: { 'Accept': 'application/json' } })
         .then(async res => {
           const contentType = res.headers.get('content-type') || '';
