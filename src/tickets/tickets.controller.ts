@@ -7,11 +7,13 @@ import {
   Patch,
   Post,
   Res,
+  UseGuards,
 } from '@nestjs/common';
-import { join } from 'path';
 import { TicketsService } from './tickets.service';
 import { CreateTicketDto } from './dto/create-ticket.dto';
-import type { Response } from 'express';
+import { AuthGuard } from '@nestjs/passport';
+import { RolesGuard } from 'src/auth/roles.guard';
+import { Roles } from 'src/auth/roles.decorator';
 
 @Controller('tickets')
 export class TicketsController {
@@ -62,6 +64,8 @@ export class TicketsController {
   }
 
   @Get('transactions/:transactionId')
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin')
   async confirmPaymentPage(
     @Param('transactionId', new ParseUUIDPipe()) transactionId: string,
   ) {
