@@ -1,0 +1,49 @@
+# Dependencies
+node_modules
+npm-debug.log
+pnpm-debug.log
+yarn-error.log
+
+# Build output
+dist
+coverage
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+.github
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+test
+*.spec.ts
+jest.config.js
+
+# Documentation
+README.md
+*.md
+docs
+
+# CI/CD
+.dockerignore
+docker-compose.yml
+Dockerfile.dev
+
+# Prisma migrations (copy explicitly in Dockerfile)
+# Uncomment if you want to exclude and copy selectively
+# prisma/migrations

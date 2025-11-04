@@ -1,0 +1,112 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Confirmando pago…</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 40px;
+        background: #fafafa;
+      }
+      .spinner {
+        margin: 40px auto;
+        width: 64px;
+        height: 64px;
+        border: 8px solid #eee;
+        border-top-color: #007bff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .hidden {
+        display: none;
+      }
+      .msg {
+        margin-top: 20px;
+        font-size: 1.05rem;
+      }
+      .error {
+        color: #b00;
+      }
+      .success {
+        color: #080;
+      }
+      .details {
+        margin-top: 12px;
+        color: #666;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Confirmando pago…</h1>
+    <div id="status">
+      <div class="spinner" id="spinner"></div>
+      <div class="msg" id="msg">
+        Generando y enviando tus entradas. Por favor espera…
+      </div>
+      <div class="details" id="details"></div>
+    </div>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(location.search);
+        const tx = params.get('tx');
+        if (!tx) {
+          document.getElementById('spinner').classList.add('hidden');
+          document.getElementById('msg').textContent = 'Transacción inválida.';
+          document.getElementById('msg').classList.add('error');
+          return;
+        }
+
+        const apiUrl = `tickets/transactions/${encodeURIComponent(tx)}/confirm-and-send`;
+
+        fetch(apiUrl, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+        })
+          .then(async (res) => {
+            const contentType = res.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) {
+              const text = await res.text();
+              throw new Error('Respuesta no JSON: ' + text.slice(0, 200));
+            }
+            return res.json();
+          })
+          .then((data) => {
+            document.getElementById('spinner').classList.add('hidden');
+            if (data?.status === 'success') {
+              document.getElementById('msg').textContent =
+                'Entradas generadas y enviadas correctamente.';
+              document.getElementById('msg').classList.add('success');
+              document.getElementById('details').textContent =
+                `Se enviaron ${data?.sentCount ?? data?.attachments?.length ?? data?.updated ?? 0} entradas.`;
+            } else {
+              document.getElementById('msg').textContent =
+                (data?.message || 'Error procesando la transacción') +
+                (data?.detail ? ': ' + data.detail : '');
+              document.getElementById('msg').classList.add('error');
+              document.getElementById('details').textContent =
+                data?.detail ?? '';
+            }
+          })
+          .catch((err) => {
+            document.getElementById('spinner').classList.add('hidden');
+            document.getElementById('msg').textContent =
+              'Ocurrió un error al procesar la transacción. ' +
+              (err.message || '');
+            document.getElementById('msg').classList.add('error');
+            document.getElementById('details').textContent = '';
+            console.error(err);
+          });
+      })();
+    </script>
+  </body>
+</html>

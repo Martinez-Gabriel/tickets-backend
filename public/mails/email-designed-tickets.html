@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tus entradas</title>
+  </head>
+  <body
+    style="
+      margin: 0;
+      background: #f7f3fb;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #332a3a;
+    "
+  >
+    <table
+      role="presentation"
+      width="100%"
+      cellspacing="0"
+      cellpadding="0"
+      style="
+        max-width: 760px;
+        margin: 24px auto;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(28, 18, 47, 0.06);
+      "
+    >
+      <tr>
+        <td
+          style="
+            padding: 24px 20px;
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+            color: #fff;
+            text-align: center;
+          "
+        >
+          <h1 style="margin: 0; font-size: 20px">¡Hemos validado tu pago!</h1>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding: 20px">
+          <p style="margin: 0 0 8px">
+            Descarga tus entradas desde los archivos adjuntos:
+          </p>
+          <ul style="padding-left: 18px; margin: 0">
+            {{itemsList}}
+          </ul>
+          <p style="font-size: 12px; color: #7a6b86; margin-top: 12px">
+            Sugerencia: Guarda la imagen en tu galería para acceder rápido en el
+            ingreso.
+          </p>
+          <p
+            align="center"
+            style="font-size: 18px; color: #7c3aed; margin-top: 12px"
+          >
+            <b>¡Que disfrutes de la función!</b>
+          </p>
+        </td>
+      </tr>
+      <td
+        style="
+          padding: 14px 24px;
+          background: #fafafa;
+          text-align: center;
+          font-size: 12px;
+          color: #718096;
+        "
+      >
+        © {{year}} <b>MartWare Technologies</b> - Todos los derechos
+        reservados.
+      </td>
+    </table>
+  </body>
+</html>

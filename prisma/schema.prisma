@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "linux-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id       String  @id @default(uuid()) @db.Uuid
+  name     String
+  lastName String?
+  imgUrl   String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  tickets Ticket[]
+}
+
+model Ticket {
+  id            String  @id @default(uuid()) @db.Uuid
+  codeQr        String  @unique
+  studentId     String  @db.Uuid
+  student       Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  firstName     String
+  lastName      String
+  buyerEmail    String
+  buyerName     String
+  buyerLastName String
+  isPaid        Boolean @default(false)
+  transactionId String  @default(uuid()) @db.Uuid
+  isInside      Boolean @default(false)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+}
