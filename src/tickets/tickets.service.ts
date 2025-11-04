@@ -22,6 +22,9 @@ export class TicketsService {
   async getTickets() {
     return this.prisma.ticket.findMany({
       where: { deletedAt: null },
+      include: {
+        student: { select: { name: true, lastName: true } },
+      },
     });
   }
 
