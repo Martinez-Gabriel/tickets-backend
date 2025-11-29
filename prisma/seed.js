@@ -6,6 +6,9 @@ const prisma = new PrismaClient();
 async function main() {
   // ====== STUDENTS (existing) ======
   const students = [
+    { name: 'Briana', lastName: 'Fierro' },
+    { name: 'Josefina', lastName: 'Ferrara' },
+    { name: 'Oriana', lastName: 'Dillon' },
     { name: 'Corina', lastName: 'Rivas' },
     { name: 'Lourdes', lastName: 'Gonzalez' },
     { name: 'Melina', lastName: 'Rios' },
@@ -48,19 +51,16 @@ async function main() {
     { name: 'Invitado', lastName: '' },
   ];
 
-  // Limpia y carga students (idempotente para pruebas)
+  // Limpia y carga students
   await prisma.student.deleteMany();
   await prisma.student.createMany({ data: students });
   console.log('✅ Students insertados correctamente');
 
-  // ====== USERS (seed: admin + user) ======
-  // Puedes sobrescribir con variables de entorno:
+  // ====== SUPER ADMIN ======
   const adminEmail = process.env.ADM_EMAIL || 'admin@example.com';
   const adminPassword = process.env.ADM_PASSWORD || 'AdminPass123!';
-
   const adminHash = await bcrypt.hash(adminPassword, 10);
 
-  // upsert admin (idempotente)
   await prisma.user.upsert({
     where: { email: adminEmail },
     update: {
@@ -78,7 +78,7 @@ async function main() {
     },
   });
 
-  console.log(`✅ Users upserted: admin=${adminEmail}, user=${userEmail}`);
+  console.log(`✅ Super admin upserted: admin=${adminEmail}`);
 }
 
 main()
