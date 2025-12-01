@@ -5,7 +5,7 @@
 @id = 123
 
 #Bearer Token
-@ACCESS_TOKEN = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmNjBkN2VlOS1lZTllLTQ0ZDctYjJhNy1iZTdiYjFkZGMwMGMiLCJlbWFpbCI6InN1cGVyYWRtaW5AbWFydHdhcmUuY29tIiwicm9sZSI6ImFkbWluIiwianRpIjoiN2NmMDUyYWUtZTM4ZS00MDRjLThhZjctM2NlMzA3ZWY0NTQ2IiwiaWF0IjoxNzY0NTc3MDYyLCJleHAiOjE3NjQ2MDU4NjJ9._wT0ThESWs5i1NT6CQQGcrAIhc_r6I20bV2PL0GydAY
+@ACCESS_TOKEN = I6IkpXVCJ9.eyJzdWIiOiJmNjBkN2VlOS1lZTllLTQ0ZDctYjJhNy1iZTdiYjFkZGMwMGMiLCJlbWFpbCI6InN1cGVyYWRtaW5AbWFydHdhcmUuY29tIiwicm9sZSI6ImFkbWluIiwianRpIjoiN2NmMDUyYWUtZTM4ZS00MDRjLThhZjctM2NlMzA3ZWY0NTQ2IiwiaWF0IjoxNzY0NTc3MDYyLCJleHAiOjE3NjQ2MDU4NjJ9._wT0ThESWs5i1NT6CQQGcrAIhc_r6I20bV2PL0GydAY
 
 
 # Get all users (public)
@@ -32,10 +32,10 @@ Authorization: Bearer {{ACCESS_TOKEN}}
 Content-Type: application/json
 
 {
-  "email": "ceci.avalos13@gmail.com",
+  "email": "newmail@email.com",
   "password": "12345678",
-  "firstName": "Cecilia",
-  "lastName": "Avalos",
+  "firstName": "nombrePrueba",
+  "lastName": "apellidoPrueba",
   "role": "admin"
 }
 
