@@ -39,3 +39,14 @@ model Ticket {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 }
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  firstName String
+  lastName  String
+  role      String   @default("user") // simple role as string (admin,user,...)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

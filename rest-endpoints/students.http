@@ -1,0 +1,49 @@
+# DNS
+@baseUrl = http://localhost:3000
+
+#ID
+@id = 00000000-0000-0000-0000-000000000000
+
+#Bearer Token
+@ACCESS_TOKEN = your_access_token_here
+
+###
+# Get all students
+GET {{baseUrl}}/students
+Accept: application/json
+
+###
+# Get a student by id
+GET {{baseUrl}}/students/{{id}}
+Accept: application/json
+
+###
+# Create a student
+POST {{baseUrl}}/students
+Content-Type: application/json
+# If your API requires auth in the future, uncomment the next line
+# Authorization: Bearer {{ACCESS_TOKEN}}
+
+{
+  "name": "Juan",
+  "lastName": "Pérez",
+  "imgUrl": "https://example.com/avatar.jpg"
+}
+
+###
+# Update a student (full replace via PUT according to controller)
+PUT {{baseUrl}}/students/{{id}}
+Content-Type: application/json
+# Authorization: Bearer {{ACCESS_TOKEN}}
+
+{
+  "name": "Juana",
+  "lastName": "Gómez",
+  "imgUrl": "https://example.com/new-avatar.jpg"
+}
+
+###
+# Delete a student (soft delete)
+DELETE {{baseUrl}}/students/{{id}}
+# Authorization: Bearer {{ACCESS_TOKEN}}
+Accept: application/json

@@ -1,0 +1,59 @@
+#DNS
+@baseUrl = http://localhost:3000
+
+#ID
+@id = 123
+
+#Bearer Token
+@ACCESS_TOKEN = I6IkpXVCJ9.eyJzdWIiOiJmNjBkN2VlOS1lZTllLTQ0ZDctYjJhNy1iZTdiYjFkZGMwMGMiLCJlbWFpbCI6InN1cGVyYWRtaW5AbWFydHdhcmUuY29tIiwicm9sZSI6ImFkbWluIiwianRpIjoiN2NmMDUyYWUtZTM4ZS00MDRjLThhZjctM2NlMzA3ZWY0NTQ2IiwiaWF0IjoxNzY0NTc3MDYyLCJleHAiOjE3NjQ2MDU4NjJ9._wT0ThESWs5i1NT6CQQGcrAIhc_r6I20bV2PL0GydAY
+
+
+# Get all users (public)
+GET {{baseUrl}}/users
+Accept: application/json
+
+###
+# Get current user (requires Authorization header)
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{ACCESS_TOKEN}}
+Accept: application/json
+
+###
+# Get user by id (requires Authorization; admin or owner)
+# Replace :id with a UUID
+GET {{baseUrl}}/users/{{id}}
+Authorization: Bearer {{ACCESS_TOKEN}}
+Accept: application/json
+
+###
+# Create user (admin only)
+POST {{baseUrl}}/users
+Authorization: Bearer {{ACCESS_TOKEN}}
+Content-Type: application/json
+
+{
+  "email": "newmail@email.com",
+  "password": "12345678",
+  "firstName": "nombrePrueba",
+  "lastName": "apellidoPrueba",
+  "role": "admin"
+}
+
+###
+# Update user (admin only) - partial fields allowed
+PATCH {{baseUrl}}/users/{{id}}
+Authorization: Bearer {{ACCESS_TOKEN}}
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "lastName": "Name",
+  "role": "user",
+  "password": "newpassword"
+}
+
+###
+# Delete user (admin only) - uses POST /users/delete/:id
+POST {{baseUrl}}/users/delete/{{id}}
+Authorization: Bearer {{ACCESS_TOKEN}}
+Accept: application/json

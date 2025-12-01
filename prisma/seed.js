@@ -1,9 +1,14 @@
+import bcrypt from 'bcrypt';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  // ====== STUDENTS (existing) ======
   const students = [
+    { name: 'Briana', lastName: 'Fierro' },
+    { name: 'Josefina', lastName: 'Ferrara' },
+    { name: 'Oriana', lastName: 'Dillon' },
     { name: 'Corina', lastName: 'Rivas' },
     { name: 'Lourdes', lastName: 'Gonzalez' },
     { name: 'Melina', lastName: 'Rios' },
@@ -46,15 +51,34 @@ async function main() {
     { name: 'Invitado', lastName: '' },
   ];
 
-  // Limpia la tabla antes (opcional, útil para pruebas)
+  // Limpia y carga students
   await prisma.student.deleteMany();
+  await prisma.student.createMany({ data: students });
+  console.log('✅ Students insertados correctamente');
 
-  // Inserta los nuevos registros
-  await prisma.student.createMany({
-    data: students,
+  // ====== SUPER ADMIN ======
+  const adminEmail = process.env.ADM_EMAIL || 'admin@example.com';
+  const adminPassword = process.env.ADM_PASSWORD || 'AdminPass123!';
+  const adminHash = await bcrypt.hash(adminPassword, 10);
+
+  await prisma.user.upsert({
+    where: { email: adminEmail },
+    update: {
+      password: adminHash,
+      firstName: 'Mart',
+      lastName: 'Ware',
+      role: 'admin',
+    },
+    create: {
+      email: adminEmail,
+      password: adminHash,
+      firstName: 'Mart',
+      lastName: 'Ware',
+      role: 'admin',
+    },
   });
 
-  console.log('✅ Students insertados correctamente');
+  console.log(`✅ Super admin upserted: admin=${adminEmail}`);
 }
 
 main()

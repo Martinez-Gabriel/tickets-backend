@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:3000
+@ACCESS_TOKEN = your_access_token_here
+
+# Example UUID placeholders (replace with real UUIDs when testing)
+@codeQr = 00000000-0000-0000-0000-000000000000
+@transactionId = 00000000-0000-0000-0000-000000000000
+@studentId = 00000000-0000-0000-0000-000000000000
+
+###
+# Get all tickets (public)
+GET {{baseUrl}}/tickets
+Accept: application/json
+
+###
+# Get all tickets paids(public)
+GET {{baseUrl}}/tickets/paid
+Accept: application/json
+
+###
+# Get ticket by QR code (codeQr must be a UUID)
+GET {{baseUrl}}/tickets/qr/{{codeQr}}
+Accept: application/json
+
+###
+# Mark ticket as inside by QR code (PATCH)
+# This will toggle/set "isInside" (controller calls updateIsInsideByCodeQr)
+PATCH {{baseUrl}}/tickets/qr/{{codeQr}}
+Accept: application/json
+
+###
+# Create tickets (creates multiple participants under the same transaction)
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+
+{
+  "studentId": "{{studentId}}",
+  "buyerName": "Marcos",
+  "buyerLastName": "Sánchez",
+  "buyerEmail": "marcos@example.com",
+  "participants": [
+    { "firstName": "Ana", "lastName": "Pérez" },
+    { "firstName": "Luis", "lastName": "Gómez" }
+  ]
+}
+
+###
+# Confirm payment & send tickets by transactionId (admin only)
+# Requires Authorization: Bearer <token> and role 'admin'
+GET {{baseUrl}}/tickets/transactions/{{transactionId}}
+Authorization: Bearer {{ACCESS_TOKEN}}
+Accept: application/json

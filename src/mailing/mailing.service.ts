@@ -126,7 +126,6 @@ export class MailingService {
       process.env.FROM_EMAIL || process.env.SMTP_USER || 'no-reply@example.com';
     const to = process.env.ADMIN_EMAIL || 'admin@entradas.com';
     const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
-    const confirmPaymentUrl = `${backendUrl}tickets/transactions/${transactionId}`;
 
     const buyerFirst = tickets[0]?.buyerName ?? tickets[0]?.firstName ?? '';
     const buyerLast = tickets[0]?.buyerLastName ?? tickets[0]?.lastName ?? '';
@@ -149,7 +148,6 @@ export class MailingService {
       buyerEmail: tickets[0]?.buyerEmail || 'N/A',
       totalTickets: String(tickets.length),
       ticketRows,
-      confirmPaymentUrl,
       year: String(new Date().getFullYear()),
     });
 
