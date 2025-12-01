@@ -29,6 +29,16 @@ export class TicketsController {
     };
   }
 
+  @Get('paid')
+  async getAllTicketsPaids() {
+    const tickets = await this.ticketsService.getTicketsPaids();
+    return {
+      status: 'success',
+      message: 'Tickets retrieved successfully',
+      data: tickets,
+    };
+  }
+
   @Get('qr/:codeQr')
   async getTicketByCodeQr(
     @Param('codeQr', new ParseUUIDPipe()) codeQr: string,
