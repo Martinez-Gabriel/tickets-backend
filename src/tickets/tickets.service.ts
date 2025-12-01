@@ -28,6 +28,15 @@ export class TicketsService {
     });
   }
 
+  async getTicketsPaids() {
+    return this.prisma.ticket.findMany({
+      where: { deletedAt: null, isPaid: true },
+      include: {
+        student: { select: { name: true, lastName: true } },
+      },
+    });
+  }
+
   async getTicketByCodeQr(codeQr: string) {
     const ticket = await this.prisma.ticket.findFirst({
       where: { codeQr, deletedAt: null },
