@@ -1,111 +1,119 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+**Tickets Backend**
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Este repositorio contiene el backend de gestión de entradas (tickets) construido con NestJS, Prisma (PostgreSQL) y funcionalidades para autenticación JWT, generación de códigos QR, envío de correos y manejo de estudiantes/tickets.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+**Características**
 
-## Description
+- **API REST**: CRUD para usuarios, estudiantes y tickets.
+- **Autenticación**: JWT con roles simples (admin, user).
+- **Generación de QR**: Códigos únicos por ticket.
+- **Mailing**: Plantillas y envío SMTP para confirmaciones y tickets.
+- **Prisma**: ORM con migraciones y seed.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+**Stack técnico**
 
-## Project setup
+- **Backend**: NestJS (TypeScript)
+- **Base de datos**: PostgreSQL (via Prisma)
+- **Auth**: `@nestjs/jwt` / `passport-jwt`
+- **Mail**: `nodemailer`
+- **QR**: `qrcode`
+- **Imágenes**: `sharp`
 
-```bash
-$ pnpm install
-```
+**Requisitos**
 
-## Compile and run the project
+- Node.js >= 18
+- pnpm (o npm/yarn)
+- Docker (opcional, para levantar PostgreSQL)
 
-```bash
-# development
-$ pnpm run start
+**Variables de entorno**
+Configura las siguientes variables en un fichero `.env` o en tu entorno de despliegue:
 
-# watch mode
-$ pnpm run start:dev
+- **`DATABASE_URL`**: URL de conexión a PostgreSQL (ej: `postgresql://user:pass@host:5432/dbname`).
+- **`JWT_SECRET`**: Secret para firmar tokens JWT.
+- **`PORT`**: Puerto en que corre la app (por defecto `3000`).
+- **`FRONTEND_URL`**: URL permitida por CORS para el frontend.
+- **SMTP (mailing)**:
+  - **`SMTP_HOST`**
+  - **`SMTP_PORT`**
+  - **`SMTP_SECURE`** (`true`|`false`)
+  - **`SMTP_USER`**
+  - **`SMTP_PASS`**
+  - **`FROM_EMAIL`** (opcional, email remitente)
+- **`SHARP_CONCURRENCY`**: (opcional) concurrencia para `sharp`.
 
-# production mode
-$ pnpm run start:prod
-```
+**Instalación y ejecución local**
 
-## Run tests
-
-```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
-```
-
-## Migrate Db
+1. Clona el repositorio:
 
 ```bash
-# create migration
-$ npx prisma migrate dev --name init
-
-# generate client
-$ npx prisma generate
-
-# generate seed
-$ npm run seed
+git clone <repo>
+cd tickets-backend
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+2. Instala dependencias:
 
 ```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+pnpm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+3. Configura `.env` con las variables indicadas.
 
-## Resources
+4. Ejecuta migraciones y seed (Prisma):
 
-Check out a few resources that may come in handy when working with NestJS:
+```bash
+npx prisma migrate dev --name init
+pnpm run seed
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+5. Ejecuta en desarrollo:
 
-## Support
+```bash
+pnpm run start:dev
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+6. Para producción (build + start):
 
-## Stay in touch
+```bash
+pnpm run build
+pnpm run start:prod
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+**Docker (opcional)**
+Si prefieres usar Docker, hay un `docker-compose.yml` en el repo. Para levantar la base de datos y la app (si está configurada):
 
-## License
+```bash
+docker-compose up --build
+```
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+**Prisma & migraciones**
+
+- El esquema de Prisma está en `prisma/schema.prisma` y usa la variable `DATABASE_URL`.
+- Para crear una migración nueva en desarrollo:
+
+```bash
+npx prisma migrate dev --name <descripcion>
+```
+
+- Para aplicar migraciones en producción:
+
+```bash
+npx prisma migrate deploy
+```
+
+**Scripts útiles**
+
+```bash
+pnpm run start:dev    # modo desarrollo (hot reload)
+pnpm run build        # compila a dist/
+pnpm run seed         # ejecuta prisma/seed.js
+```
+
+**Notas sobre funcionalidades**
+
+- Autenticación: El módulo de auth usa `process.env.JWT_SECRET`.
+- Mailing: `src/mailing/mailing.service.ts` lee las variables `SMTP_*` y `FROM_EMAIL`.
+- QR y tickets: La lógica de QR y generación de tickets está en el módulo `tickets`.
+
+**Endpoints y uso rápido**
+
+- Revisa los endpoints de ejemplo en la carpeta `rest-endpoints/` para llamadas HTTP rápidas con herramientas como VSCode REST Client o Insomnia/Postman.
