@@ -23,7 +23,6 @@ Accept: application/json
 
 ###
 # Mark ticket as inside by QR code (PATCH)
-# This will toggle/set "isInside" (controller calls updateIsInsideByCodeQr)
 PATCH {{baseUrl}}/tickets/qr/{{codeQr}}
 Accept: application/json
 
