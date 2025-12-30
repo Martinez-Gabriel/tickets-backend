@@ -1,5 +1,5 @@
 # DNS
-@baseUrl = http://localhost:3000
+@baseUrl = https://danzas-backend.duckdns.org
 
 #ID
 @id = 00000000-0000-0000-0000-000000000000
@@ -21,9 +21,6 @@ Accept: application/json
 # Create a student
 POST {{baseUrl}}/students
 Content-Type: application/json
-# If your API requires auth in the future, uncomment the next line
-# Authorization: Bearer {{ACCESS_TOKEN}}
-
 {
   "name": "Juan",
   "lastName": "Pérez",
@@ -34,7 +31,6 @@ Content-Type: application/json
 # Update a student (full replace via PUT according to controller)
 PUT {{baseUrl}}/students/{{id}}
 Content-Type: application/json
-# Authorization: Bearer {{ACCESS_TOKEN}}
 
 {
   "name": "Juana",
@@ -45,5 +41,4 @@ Content-Type: application/json
 ###
 # Delete a student (soft delete)
 DELETE {{baseUrl}}/students/{{id}}
-# Authorization: Bearer {{ACCESS_TOKEN}}
 Accept: application/json
