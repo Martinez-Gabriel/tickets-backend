@@ -1,5 +1,6 @@
-import bcrypt from 'bcrypt';
-import { PrismaClient } from '@prisma/client';
+// CommonJS para que funcione con cualquier versión de Node (incluida la de la imagen Docker)
+const bcrypt = require('bcrypt');
+const { PrismaClient } = require('@prisma/client');
 
 const prisma = new PrismaClient();
 
