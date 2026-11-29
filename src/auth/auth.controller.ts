@@ -26,25 +26,6 @@ export class AuthController {
     return this.auth.login(user);
   }
 
-  @Post('register')
-  async register(
-    @Body()
-    body: {
-      email: string;
-      password: string;
-      firstName?: string;
-      lastName?: string;
-      name?: string;
-    },
-  ) {
-    return (this.auth as any).register({
-      email: body.email,
-      password: body.password,
-      firstName: body.firstName ?? body.name ?? undefined,
-      lastName: body.lastName ?? undefined,
-    });
-  }
-
   @UseGuards(AuthGuard('jwt'))
   @Post('logout')
   logout(@Req() req: Request, @Res() res: Response) {

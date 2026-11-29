@@ -7,7 +7,11 @@ import {
   Param,
   Body,
   ParseUUIDPipe,
+  UseGuards,
 } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+import { RolesGuard } from 'src/auth/roles.guard';
+import { Roles } from 'src/auth/roles.decorator';
 import { StudentsService } from './students.service';
 import { CreateStudentDto } from './dto/create-students.dto';
 import { UpdateStudentDto } from './dto/update-students.dto';
@@ -36,6 +40,8 @@ export class StudentsController {
     };
   }
 
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin')
   @Post()
   async create(@Body() studentData: CreateStudentDto) {
     const createdStudent =
@@ -47,6 +53,8 @@ export class StudentsController {
     };
   }
 
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin')
   @Put(':id')
   async update(
     @Param('id', new ParseUUIDPipe()) id: string,
@@ -63,6 +71,8 @@ export class StudentsController {
     };
   }
 
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin')
   @Delete(':id')
   async delete(@Param('id', new ParseUUIDPipe()) id: string) {
     await this.studentsService.softDeleteStudent(id);

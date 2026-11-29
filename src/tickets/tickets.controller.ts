@@ -20,6 +20,8 @@ export class TicketsController {
   constructor(private ticketsService: TicketsService) {}
 
   @Get()
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin', 'user')
   async getAllTickets() {
     const tickets = await this.ticketsService.getTickets();
     return {
@@ -30,6 +32,8 @@ export class TicketsController {
   }
 
   @Get('paid')
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin', 'user')
   async getAllTicketsPaids() {
     const tickets = await this.ticketsService.getTicketsPaids();
     return {
@@ -40,6 +44,8 @@ export class TicketsController {
   }
 
   @Get('qr/:codeQr')
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin', 'user')
   async getTicketByCodeQr(
     @Param('codeQr', new ParseUUIDPipe()) codeQr: string,
   ) {
@@ -52,6 +58,8 @@ export class TicketsController {
   }
 
   @Patch('qr/:codeQr')
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin', 'user')
   async updateIsInsideByCodeQr(
     @Param('codeQr', new ParseUUIDPipe()) codeQr: string,
   ) {

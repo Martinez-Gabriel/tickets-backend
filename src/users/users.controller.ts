@@ -28,6 +28,8 @@ export class UsersController {
   }
 
   @Get()
+  @UseGuards(AuthGuard('jwt'), RolesGuard)
+  @Roles('admin')
   async getAll(@Req() req: any) {
     const users = await this.usersService.getAll();
     return users.map(this.sanitize);
