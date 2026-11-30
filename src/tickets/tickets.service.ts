@@ -10,6 +10,7 @@ import { CreateTicketDto } from './dto/create-ticket.dto';
 import { v4 as uuidv4 } from 'uuid';
 import { MailingService } from 'src/mailing/mailing.service';
 import { Prisma } from '@prisma/client';
+import { formatName } from 'src/common/utils/format-name';
 
 @Injectable()
 export class TicketsService {
@@ -70,11 +71,11 @@ export class TicketsService {
 
     const ticketsData = ticketData.participants.map((p) => ({
       studentId: ticketData.studentId,
-      buyerName: ticketData.buyerName,
-      buyerLastName: ticketData.buyerLastName,
+      buyerName: formatName(ticketData.buyerName),
+      buyerLastName: formatName(ticketData.buyerLastName),
       buyerEmail: ticketData.buyerEmail,
-      firstName: p.firstName,
-      lastName: p.lastName,
+      firstName: formatName(p.firstName),
+      lastName: formatName(p.lastName),
       codeQr: uuidv4(),
       transactionId,
     }));
