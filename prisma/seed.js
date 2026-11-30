@@ -39,7 +39,7 @@ async function main() {
     { name: 'Josefina', lastName: 'De Hoyos' },
     { name: 'Carmela', lastName: 'Battiato Zicarelli' },
     { name: 'Pia', lastName: 'Rodríguez' },
-    { name: 'Ainara', lastName: 'Briggs' },
+    { name: 'Ainhara', lastName: 'Batalla' },
     { name: 'Brunella', lastName: 'Zabala' },
     // Alumno genérico: el frontend lo busca por name === 'Invitado' y lo muestra primero
     { name: 'Invitado', lastName: '' },
