@@ -64,39 +64,6 @@ export class MailingService {
     const from =
       process.env.FROM_EMAIL || process.env.SMTP_USER || 'no-reply@example.com';
 
-    // Ícono de check como cid para compatibilidad
-    const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" role="img" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,0.06)"/><path d="M7.5 12.5l2.5 2.5L16.5 9" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
-    let pngBuffer: Buffer | null = null;
-    try {
-      const svgBuffer = Buffer.from(checkSvg, 'utf8');
-      pngBuffer = await sharp(svgBuffer)
-        .png({ quality: 90 })
-        .resize(44, 44)
-        .toBuffer();
-    } catch (err) {
-      this.logger.warn(
-        'Sharp conversion failed, attaching SVG fallback',
-        (err as Error).message,
-      );
-      pngBuffer = null;
-    }
-    const attachments: nodemailer.SendMailOptions['attachments'] = [];
-    if (pngBuffer) {
-      attachments.push({
-        filename: 'check.png',
-        content: pngBuffer,
-        cid: 'check-icon',
-        contentType: 'image/png',
-      });
-    } else {
-      attachments.push({
-        filename: 'check.svg',
-        content: checkSvg,
-        cid: 'check-icon',
-        contentType: 'image/svg+xml',
-      });
-    }
-
     // Render del HTML desde public/mails/email-client.html
     const html = await this.renderTemplatePublic('email-client.html', {
       year: String(new Date().getFullYear()),
@@ -109,7 +76,6 @@ export class MailingService {
         to: buyerEmail,
         subject: 'Confirmación de reserva',
         html,
-        attachments,
       });
       this.logger.log(
         `Email de confirmación enviado a ${buyerEmail}. messageId=${info.messageId}`,
