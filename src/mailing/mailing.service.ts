@@ -305,7 +305,7 @@ export class MailingService {
     const LINES = line2 ? 2 : 1;
     const lineGap = Math.max(6, Math.round(fontSize * 0.25));
     const textSvgH = LINES === 2 ? fontSize * 2 + lineGap + 24 : fontSize + 30;
-    const nameColor = process.env.TICKET_NAME_COLOR || '#D4AF37'; // dorado elegante tipo marco QR
+    const nameColor = process.env.TICKET_NAME_COLOR || '#78C8FF'; // celeste de "¡Te esperamos!" (entrada Homenajes)
     const nameOpacity = process.env.TICKET_NAME_OPACITY
       ? Math.min(1, Math.max(0.2, Number(process.env.TICKET_NAME_OPACITY)))
       : 1.0;
@@ -372,6 +372,9 @@ export class MailingService {
       candidates.push(path.isAbsolute(p) ? p : path.resolve(process.cwd(), p));
     }
     candidates.push(
+      // Fondo actual: muestra "Homenajes" (el anterior queda como ticket-bg.png)
+      path.resolve(process.cwd(), 'assets', 'ticket-bg-homenajes.png'),
+      path.resolve(process.cwd(), 'src', 'assets', 'ticket-bg-homenajes.png'),
       path.resolve(process.cwd(), 'assets', 'ticket-bg.png'),
       path.resolve(process.cwd(), 'assets', 'ticket-bg.svg'),
       path.resolve(process.cwd(), 'src', 'assets', 'ticket-bg.png'),
